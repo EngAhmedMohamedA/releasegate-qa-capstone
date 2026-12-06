@@ -35,6 +35,11 @@ The app listens on `127.0.0.1:3000` for `npm start`. Playwright starts an isolat
 
 See `docs/QUALITY-REPORT.md`, `docs/evidence/README.md`, and `docs/limitations.md` for measured results and remaining gaps. Genuine Playwright screenshots are in `docs/evidence/screenshots/`.
 
+## Submission links
+
+- Public repository: https://github.com/EngAhmedMohamedA/releasegate-qa-capstone
+- Defense video (8–10 minutes): pending the student's recording; add the private AMIT Vimeo link here after recording.
+
 ## Clean checkout
 
 ```powershell
