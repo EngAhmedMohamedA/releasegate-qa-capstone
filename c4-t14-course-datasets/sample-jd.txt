@@ -1,0 +1,29 @@
+Junior QA Automation Engineer (fictional job description for practice)
+
+About the role
+We build an online store for customers in Egypt and the Gulf. You will join a small Agile team in Cairo (hybrid).
+
+Responsibilities
+- Design test cases from user stories
+- Maintain the regression suite
+- Report defects in Jira
+- Attend sprint ceremonies
+
+Requirements
+- Strong knowledge of testing fundamentals (test levels, test types, test design techniques)
+- Experience with Playwright or Cypress using TypeScript or JavaScript
+- API testing with Postman and automated API tests
+- Basic SQL
+- Git workflow
+- Git and CI/CD with GitHub Actions or Jenkins
+- Jira defect reporting
+- Clear written English
+- 1-2 years of experience in software testing (internships count)
+
+Nice to have
+- ISTQB CTFL certification is a plus
+- Mobile testing with Appium is a plus
+- Experience testing AI features is a plus
+
+Benefits
+Health insurance, training budget, hybrid work.

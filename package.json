@@ -1,0 +1,41 @@
+{
+  "name": "releasegate-qa-capstone",
+  "version": "1.0.0",
+  "description": "Release readiness QA capstone for a synthetic multi-role storefront",
+  "main": "src/server.ts",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "start": "tsx src/server.ts",
+    "test": "playwright test",
+    "test:ui": "playwright test tests/ui",
+    "test:api": "playwright test tests/api",
+    "test:db": "playwright test tests/db",
+    "eval:llm": "tsx scripts/run-llm-eval.ts",
+    "load:smoke": "k6 run scripts/k6-smoke.js",
+    "scan:local": "tsx scripts/run-nonfunctional.ts",
+    "metrics:summary": "tsx metrics/summarize.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "better-sqlite3": "^13.2.0",
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.2",
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.11",
+    "playwright": "^1.65.2",
+    "promptfoo": "^0.127.0",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  },
+  "overrides": {
+    "@opencode-ai/sdk": "1.19.6",
+    "cross-spawn": "7.1.2",
+    "ws": "8.23.1"
+  }
+}

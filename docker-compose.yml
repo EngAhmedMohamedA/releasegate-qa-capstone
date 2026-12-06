@@ -1,0 +1,26 @@
+services:
+  app:
+    build: .
+    environment:
+      PORT: "4317"
+      HOST: "0.0.0.0"
+      DB_PATH: "/tmp/releasegate.sqlite"
+    ports:
+      - "127.0.0.1:4317:4317"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4317/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 2s
+      timeout: 2s
+      retries: 20
+  k6:
+    image: grafana/k6:latest
+    entrypoint: ["k6"]
+    volumes:
+      - ./scripts:/work/scripts:ro
+      - ./docs/evidence:/work/evidence:rw
+  zap:
+    image: ghcr.io/zaproxy/zaproxy:stable
+    entrypoint: ["zap-baseline.py"]
+    user: "0:0"
+    volumes:
+      - ./docs/evidence:/zap/wrk:rw

@@ -1,0 +1,5 @@
+task,mode,minutes,tests_written,tests_kept,defects_found,false_positives,rework_minutes
+login-ui,manual,95,12,12,2,0,0
+signup-ui,ai,40,15,11,2,1,25
+cart-api,ai,55,22,16,4,2,30
+orders-api,manual,120,18,18,3,0,0

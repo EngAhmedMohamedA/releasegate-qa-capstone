@@ -1,0 +1,6 @@
+body{font:16px system-ui,sans-serif;max-width:780px;margin:3rem auto;padding:0 1rem;color:#202030;background:#fff}
+main{display:block}
+button,input,select{font:inherit;padding:.55rem;margin:.3rem}
+button{cursor:pointer}
+section{border:1px solid #ddd;border-radius:12px;padding:1rem;margin:1rem 0}
+li{margin:.5rem}
