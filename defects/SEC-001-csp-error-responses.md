@@ -4,6 +4,7 @@
 - **Priority:** P2
 - **Status:** Closed; fix verified on 2026-12-06
 - **Environment:** Local synthetic storefront, Express 5, Docker Compose, ZAP passive baseline
+- **Classification:** Security misconfiguration / response-header hardening defect
 - **Affected paths:** `/robots.txt` and `/sitemap.xml` when absent
 
 ## Steps to reproduce before the fix
@@ -19,6 +20,6 @@
 
 ## Fix and verification
 
-Added a final explicit JSON 404 handler after the application routes so the security-header middleware's policy remains on unknown-route responses. Added an API check for status, body, and all three directives. The latest `npm run scan:local` reported CSP rule 10055 as PASS, 0 FAIL, 66 PASS overall, and no CSP warning. Full Playwright suite passed 48/48 after the change.
+Added a final explicit JSON 404 handler after the application routes so the security-header middleware's policy remains on unknown-route responses. Added an API check for status, body, and all three directives. Evidence: `tests/api/endpoints.spec.ts` (SEC-API-01), `docs/evidence/zap-baseline.html`, and `docs/evidence/zap-baseline.json`; the baseline reported CSP rule 10055 as PASS, 0 FAIL, 66 PASS overall. Full Playwright suite passed 48/48 after the change.
 
 The two remaining ZAP warning categories are Non-Storable Content and Modern Web Application; both are informational observations in this passive baseline. This scan is not a penetration test or production security certification.

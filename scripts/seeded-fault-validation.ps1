@@ -12,7 +12,8 @@ function Add-Evidence([string] $text) {
 $checks = @(
   @{ Fault='ui'; Test='catalog shows all product names and prices before sign-in' },
   @{ Fault='api'; Test='valid customer order returns its calculated response schema' },
-  @{ Fault='db'; Test='API-created order total matches its persisted order-item lines' }
+  @{ Fault='db'; Test='API-created order total matches its persisted order-item lines' },
+  @{ Fault='auth'; Test='customer cannot read admin orders' }
 )
 foreach ($check in $checks) {
   $env:SEED_FAULT = $check.Fault

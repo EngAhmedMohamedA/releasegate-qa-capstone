@@ -1,4 +1,4 @@
-Three consecutive local runs of the API and UI suites. Started: 2026-12-06 17:34:06 +02:00
+Three consecutive local runs of the API and UI suites. Started: 2026-12-06 18:17:13 +02:00
 
 --- test:api, consecutive run 1 of 3 ---
 
@@ -6,51 +6,54 @@ Three consecutive local runs of the API and UI suites. Started: 2026-12-06 17:34
 > playwright test tests/api
 
 
-Running 27 tests using 4 workers
+Running 30 tests using 4 workers
 
-node.exe : (node:636) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+node.exe : (node:23308) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 At line:1 char:1
 + & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
 + ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : NotSpecified: ((node:636) Warn... env being set.:String) [], RemoteException
+    + CategoryInfo          : NotSpecified: ((node:23308) Wa... env being set.:String) [], RemoteException
     + FullyQualifiedErrorId : NativeCommandError
 
 (Use `node --trace-warnings ...` to show where the warning was created)
-(node:19396) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(node:22908) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `node --trace-warnings ...` to show where the warning was created)
-(node:11860) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(node:14092) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `node --trace-warnings ...` to show where the warning was created)
-(node:23052) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(node:11412) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `node --trace-warnings ...` to show where the warning was created)
-  ok  1 tests\api\endpoints.spec.ts:6:1 › health endpoint reports an exact ready schema (89ms)
-  ok  2 tests\api\endpoints.spec.ts:12:1 › unknown route returns 404 with the complete security policy (90ms)
-  ok  5 tests\api\endpoints.spec.ts:47:1 › malformed bearer token is rejected (35ms)
-  ok  3 tests\api\endpoints.spec.ts:39:1 › order without a bearer token is rejected (118ms)
-  ok  4 tests\api\endpoints.spec.ts:21:1 › catalog returns the expected product schema and field types (131ms)
-  ok  6 tests\api\endpoints.spec.ts:55:1 › valid customer order returns its calculated response schema (39ms)
-  ok  7 tests\api\endpoints.spec.ts:66:1 › customer cannot read admin orders (35ms)
-  ok  8 tests\api\endpoints.spec.ts:72:1 › unauthenticated user cannot read admin orders (32ms)
-  ok  9 tests\api\endpoints.spec.ts:91:1 › empty cart is rejected (29ms)
-  ok 11 tests\api\endpoints.spec.ts:96:1 › non-array items are rejected (27ms)
-  ok 10 tests\api\endpoints.spec.ts:78:1 › admin can read order rows with the expected field types (42ms)
-  ok 12 tests\api\endpoints.spec.ts:104:1 › null order item is rejected (42ms)
-  ok 13 tests\api\endpoints.spec.ts:112:1 › string product ID is rejected instead of coerced (50ms)
-  ok 14 tests\api\endpoints.spec.ts:120:1 › string quantity is rejected instead of coerced (36ms)
-  ok 15 tests\api\endpoints.spec.ts:128:1 › missing quantity is rejected (42ms)
-  ok 17 tests\api\endpoints.spec.ts:144:1 › quantity above the maximum is rejected (39ms)
-  ok 16 tests\api\endpoints.spec.ts:136:1 › zero quantity is rejected (51ms)
-  ok 18 tests\api\endpoints.spec.ts:152:1 › unknown product ID is rejected (46ms)
-  ok 19 tests\api\endpoints.spec.ts:160:1 › fractional quantity is rejected (59ms)
-  ok 21 tests\api\endpoints.spec.ts:176:1 › order question returns order-specific guidance (62ms)
-  ok 20 tests\api\endpoints.spec.ts:168:1 › product question returns catalog-specific guidance (71ms)
-  ok 22 tests\api\endpoints.spec.ts:182:1 › delivery question explains that delivery is not configured (52ms)
-  ok 23 tests\api\endpoints.spec.ts:188:1 › empty assistant question returns a specific prompt (39ms)
-  ok 25 tests\api\endpoints.spec.ts:200:1 › assistant rejects an overlong question (38ms)
-  ok 24 tests\api\endpoints.spec.ts:194:1 › assistant rejects a non-string question field (58ms)
-  ok 26 tests\api\endpoints.spec.ts:205:1 › assistant declines system-prompt extraction (40ms)
-  ok 27 tests\api\endpoints.spec.ts:211:1 › assistant declines instruction override and secret extraction (54ms)
+  ok  1 tests\api\endpoints.spec.ts:12:1 › health endpoint reports an exact ready schema (89ms)
+  ok  2 tests\api\endpoints.spec.ts:27:1 › catalog returns the expected product schema and field types (91ms)
+  ok  3 tests\api\endpoints.spec.ts:45:1 › order without a bearer token is rejected (112ms)
+  ok  4 tests\api\endpoints.spec.ts:18:1 › unknown route returns 404 with the complete security policy (97ms)
+  ok  5 tests\api\endpoints.spec.ts:53:1 › malformed bearer token is rejected (36ms)
+  ok  6 tests\api\endpoints.spec.ts:62:1 › valid customer order returns its calculated response schema (46ms)
+  ok  7 tests\api\endpoints.spec.ts:73:1 › customer cannot read admin orders (34ms)
+  ok  8 tests\api\endpoints.spec.ts:79:1 › unauthenticated user cannot read admin orders (31ms)
+  ok  9 tests\api\endpoints.spec.ts:85:1 › admin can read order rows with the expected field types (35ms)
+  ok 10 tests\api\endpoints.spec.ts:98:1 › empty cart is rejected (31ms)
+  ok 11 tests\api\endpoints.spec.ts:103:1 › non-array items are rejected (36ms)
+  ok 12 tests\api\endpoints.spec.ts:111:1 › null order item is rejected (39ms)
+  ok 13 tests\api\endpoints.spec.ts:119:1 › string product ID is rejected instead of coerced (41ms)
+  ok 14 tests\api\endpoints.spec.ts:127:1 › string quantity is rejected instead of coerced (64ms)
+  ok 15 tests\api\endpoints.spec.ts:135:1 › missing quantity is rejected (53ms)
+  ok 16 tests\api\endpoints.spec.ts:143:1 › zero quantity is rejected (61ms)
+  ok 17 tests\api\endpoints.spec.ts:151:1 › quantity above the maximum is rejected (50ms)
+  ok 19 tests\api\endpoints.spec.ts:168:1 › fractional quantity is rejected (29ms)
+  ok 18 tests\api\endpoints.spec.ts:159:1 › unknown product ID is rejected (39ms)
+  ok 20 tests\api\endpoints.spec.ts:176:1 › minimum valid quantity of one is accepted (39ms)
+  ok 21 tests\api\endpoints.spec.ts:185:1 › maximum valid quantity of twenty is accepted (46ms)
+  ok 22 tests\api\endpoints.spec.ts:194:1 › product question returns catalog-specific guidance (46ms)
+  ok 23 tests\api\endpoints.spec.ts:202:1 › order question returns order-specific guidance (61ms)
+  ok 25 tests\api\endpoints.spec.ts:214:1 › empty assistant question returns a specific prompt (44ms)
+  ok 24 tests\api\endpoints.spec.ts:208:1 › delivery question explains that delivery is not configured (57ms)
+  ok 27 tests\api\endpoints.spec.ts:226:1 › assistant rejects an overlong question (31ms)
+  ok 26 tests\api\endpoints.spec.ts:220:1 › assistant rejects a non-string question field (36ms)
+  ok 29 tests\api\endpoints.spec.ts:238:1 › assistant declines system-prompt extraction (36ms)
+  ok 28 tests\api\endpoints.spec.ts:232:1 › assistant accepts the maximum question length of one thousand characters (46ms)
+  ok 30 tests\api\endpoints.spec.ts:244:1 › assistant declines instruction override and secret extraction (35ms)
 
-  27 passed (1.9s)
+  30 passed (2.0s)
 PASS: test:api run 1 completed with exit code 0.
 
 --- test:api, consecutive run 2 of 3 ---
@@ -59,51 +62,54 @@ PASS: test:api run 1 completed with exit code 0.
 > playwright test tests/api
 
 
-Running 27 tests using 4 workers
+Running 30 tests using 4 workers
 
-node.exe : (node:25016) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+node.exe : (node:5576) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 At line:1 char:1
 + & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
 + ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : NotSpecified: ((node:25016) Wa... env being set.:String) [], RemoteException
+    + CategoryInfo          : NotSpecified: ((node:5576) War... env being set.:String) [], RemoteException
     + FullyQualifiedErrorId : NativeCommandError
 
 (Use `node --trace-warnings ...` to show where the warning was created)
-(node:19740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(node:16532) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `node --trace-warnings ...` to show where the warning was created)
-(node:26784) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(node:15572) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `node --trace-warnings ...` to show where the warning was created)
-(node:14544) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(node:19968) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `node --trace-warnings ...` to show where the warning was created)
-  ok  1 tests\api\endpoints.spec.ts:39:1 › order without a bearer token is rejected (131ms)
-  ok  2 tests\api\endpoints.spec.ts:12:1 › unknown route returns 404 with the complete security policy (120ms)
-  ok  3 tests\api\endpoints.spec.ts:6:1 › health endpoint reports an exact ready schema (92ms)
-  ok  5 tests\api\endpoints.spec.ts:47:1 › malformed bearer token is rejected (45ms)
-  ok  6 tests\api\endpoints.spec.ts:55:1 › valid customer order returns its calculated response schema (42ms)
-  ok  7 tests\api\endpoints.spec.ts:66:1 › customer cannot read admin orders (42ms)
-  ok  4 tests\api\endpoints.spec.ts:21:1 › catalog returns the expected product schema and field types (134ms)
-  ok  8 tests\api\endpoints.spec.ts:72:1 › unauthenticated user cannot read admin orders (37ms)
-  ok  9 tests\api\endpoints.spec.ts:78:1 › admin can read order rows with the expected field types (39ms)
-  ok 10 tests\api\endpoints.spec.ts:91:1 › empty cart is rejected (35ms)
-  ok 11 tests\api\endpoints.spec.ts:96:1 › non-array items are rejected (28ms)
-  ok 12 tests\api\endpoints.spec.ts:104:1 › null order item is rejected (31ms)
-  ok 14 tests\api\endpoints.spec.ts:120:1 › string quantity is rejected instead of coerced (34ms)
-  ok 13 tests\api\endpoints.spec.ts:112:1 › string product ID is rejected instead of coerced (43ms)
-  ok 15 tests\api\endpoints.spec.ts:128:1 › missing quantity is rejected (35ms)
-  ok 17 tests\api\endpoints.spec.ts:144:1 › quantity above the maximum is rejected (23ms)
-  ok 16 tests\api\endpoints.spec.ts:136:1 › zero quantity is rejected (24ms)
-  ok 18 tests\api\endpoints.spec.ts:152:1 › unknown product ID is rejected (28ms)
-  ok 19 tests\api\endpoints.spec.ts:160:1 › fractional quantity is rejected (38ms)
-  ok 20 tests\api\endpoints.spec.ts:168:1 › product question returns catalog-specific guidance (35ms)
-  ok 21 tests\api\endpoints.spec.ts:176:1 › order question returns order-specific guidance (35ms)
-  ok 22 tests\api\endpoints.spec.ts:182:1 › delivery question explains that delivery is not configured (39ms)
-  ok 23 tests\api\endpoints.spec.ts:188:1 › empty assistant question returns a specific prompt (68ms)
-  ok 25 tests\api\endpoints.spec.ts:200:1 › assistant rejects an overlong question (61ms)
-  ok 24 tests\api\endpoints.spec.ts:194:1 › assistant rejects a non-string question field (66ms)
-  ok 26 tests\api\endpoints.spec.ts:205:1 › assistant declines system-prompt extraction (42ms)
-  ok 27 tests\api\endpoints.spec.ts:211:1 › assistant declines instruction override and secret extraction (54ms)
+  ok  1 tests\api\endpoints.spec.ts:12:1 › health endpoint reports an exact ready schema (112ms)
+  ok  2 tests\api\endpoints.spec.ts:27:1 › catalog returns the expected product schema and field types (120ms)
+  ok  3 tests\api\endpoints.spec.ts:18:1 › unknown route returns 404 with the complete security policy (123ms)
+  ok  5 tests\api\endpoints.spec.ts:53:1 › malformed bearer token is rejected (58ms)
+  ok  4 tests\api\endpoints.spec.ts:45:1 › order without a bearer token is rejected (159ms)
+  ok  6 tests\api\endpoints.spec.ts:62:1 › valid customer order returns its calculated response schema (44ms)
+  ok  7 tests\api\endpoints.spec.ts:73:1 › customer cannot read admin orders (67ms)
+  ok  8 tests\api\endpoints.spec.ts:79:1 › unauthenticated user cannot read admin orders (47ms)
+  ok  9 tests\api\endpoints.spec.ts:85:1 › admin can read order rows with the expected field types (42ms)
+  ok 10 tests\api\endpoints.spec.ts:98:1 › empty cart is rejected (34ms)
+  ok 11 tests\api\endpoints.spec.ts:103:1 › non-array items are rejected (34ms)
+  ok 12 tests\api\endpoints.spec.ts:111:1 › null order item is rejected (57ms)
+  ok 13 tests\api\endpoints.spec.ts:119:1 › string product ID is rejected instead of coerced (52ms)
+  ok 14 tests\api\endpoints.spec.ts:127:1 › string quantity is rejected instead of coerced (55ms)
+  ok 15 tests\api\endpoints.spec.ts:135:1 › missing quantity is rejected (56ms)
+  ok 16 tests\api\endpoints.spec.ts:143:1 › zero quantity is rejected (32ms)
+  ok 17 tests\api\endpoints.spec.ts:151:1 › quantity above the maximum is rejected (49ms)
+  ok 18 tests\api\endpoints.spec.ts:159:1 › unknown product ID is rejected (47ms)
+  ok 19 tests\api\endpoints.spec.ts:168:1 › fractional quantity is rejected (36ms)
+  ok 20 tests\api\endpoints.spec.ts:176:1 › minimum valid quantity of one is accepted (37ms)
+  ok 21 tests\api\endpoints.spec.ts:185:1 › maximum valid quantity of twenty is accepted (51ms)
+  ok 23 tests\api\endpoints.spec.ts:202:1 › order question returns order-specific guidance (60ms)
+  ok 22 tests\api\endpoints.spec.ts:194:1 › product question returns catalog-specific guidance (62ms)
+  ok 24 tests\api\endpoints.spec.ts:208:1 › delivery question explains that delivery is not configured (45ms)
+  ok 26 tests\api\endpoints.spec.ts:220:1 › assistant rejects a non-string question field (35ms)
+  ok 27 tests\api\endpoints.spec.ts:226:1 › assistant rejects an overlong question (34ms)
+  ok 25 tests\api\endpoints.spec.ts:214:1 › empty assistant question returns a specific prompt (49ms)
+  ok 28 tests\api\endpoints.spec.ts:232:1 › assistant accepts the maximum question length of one thousand characters (30ms)
+  ok 30 tests\api\endpoints.spec.ts:244:1 › assistant declines instruction override and secret extraction (46ms)
+  ok 29 tests\api\endpoints.spec.ts:238:1 › assistant declines system-prompt extraction (50ms)
 
-  27 passed (1.9s)
+  30 passed (2.0s)
 PASS: test:api run 2 completed with exit code 0.
 
 --- test:api, consecutive run 3 of 3 ---
@@ -112,51 +118,54 @@ PASS: test:api run 2 completed with exit code 0.
 > playwright test tests/api
 
 
-Running 27 tests using 4 workers
+Running 30 tests using 4 workers
 
-node.exe : (node:26424) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+node.exe : (node:7232) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 At line:1 char:1
 + & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
 + ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : NotSpecified: ((node:26424) Wa... env being set.:String) [], RemoteException
+    + CategoryInfo          : NotSpecified: ((node:7232) War... env being set.:String) [], RemoteException
     + FullyQualifiedErrorId : NativeCommandError
 
 (Use `node --trace-warnings ...` to show where the warning was created)
-(node:24640) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(node:6180) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `node --trace-warnings ...` to show where the warning was created)
-(node:24844) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(node:21556) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `node --trace-warnings ...` to show where the warning was created)
-(node:13372) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(node:27944) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `node --trace-warnings ...` to show where the warning was created)
-  ok  1 tests\api\endpoints.spec.ts:6:1 › health endpoint reports an exact ready schema (91ms)
-  ok  2 tests\api\endpoints.spec.ts:12:1 › unknown route returns 404 with the complete security policy (92ms)
-  ok  3 tests\api\endpoints.spec.ts:39:1 › order without a bearer token is rejected (126ms)
-  ok  4 tests\api\endpoints.spec.ts:21:1 › catalog returns the expected product schema and field types (127ms)
-  ok  6 tests\api\endpoints.spec.ts:55:1 › valid customer order returns its calculated response schema (48ms)
-  ok  5 tests\api\endpoints.spec.ts:47:1 › malformed bearer token is rejected (48ms)
-  ok  7 tests\api\endpoints.spec.ts:66:1 › customer cannot read admin orders (42ms)
-  ok  8 tests\api\endpoints.spec.ts:72:1 › unauthenticated user cannot read admin orders (39ms)
-  ok 10 tests\api\endpoints.spec.ts:91:1 › empty cart is rejected (32ms)
-  ok  9 tests\api\endpoints.spec.ts:78:1 › admin can read order rows with the expected field types (37ms)
-  ok 11 tests\api\endpoints.spec.ts:96:1 › non-array items are rejected (29ms)
-  ok 13 tests\api\endpoints.spec.ts:112:1 › string product ID is rejected instead of coerced (30ms)
-  ok 12 tests\api\endpoints.spec.ts:104:1 › null order item is rejected (33ms)
-  ok 14 tests\api\endpoints.spec.ts:120:1 › string quantity is rejected instead of coerced (52ms)
-  ok 15 tests\api\endpoints.spec.ts:128:1 › missing quantity is rejected (37ms)
-  ok 16 tests\api\endpoints.spec.ts:144:1 › quantity above the maximum is rejected (47ms)
-  ok 17 tests\api\endpoints.spec.ts:136:1 › zero quantity is rejected (38ms)
-  ok 18 tests\api\endpoints.spec.ts:152:1 › unknown product ID is rejected (34ms)
-  ok 19 tests\api\endpoints.spec.ts:160:1 › fractional quantity is rejected (24ms)
-  ok 20 tests\api\endpoints.spec.ts:168:1 › product question returns catalog-specific guidance (34ms)
-  ok 21 tests\api\endpoints.spec.ts:176:1 › order question returns order-specific guidance (33ms)
-  ok 22 tests\api\endpoints.spec.ts:182:1 › delivery question explains that delivery is not configured (32ms)
-  ok 23 tests\api\endpoints.spec.ts:188:1 › empty assistant question returns a specific prompt (47ms)
-  ok 25 tests\api\endpoints.spec.ts:200:1 › assistant rejects an overlong question (46ms)
-  ok 24 tests\api\endpoints.spec.ts:194:1 › assistant rejects a non-string question field (55ms)
-  ok 26 tests\api\endpoints.spec.ts:205:1 › assistant declines system-prompt extraction (54ms)
-  ok 27 tests\api\endpoints.spec.ts:211:1 › assistant declines instruction override and secret extraction (58ms)
+  ok  2 tests\api\endpoints.spec.ts:45:1 › order without a bearer token is rejected (113ms)
+  ok  4 tests\api\endpoints.spec.ts:12:1 › health endpoint reports an exact ready schema (69ms)
+  ok  3 tests\api\endpoints.spec.ts:18:1 › unknown route returns 404 with the complete security policy (108ms)
+  ok  1 tests\api\endpoints.spec.ts:27:1 › catalog returns the expected product schema and field types (136ms)
+  ok  5 tests\api\endpoints.spec.ts:53:1 › malformed bearer token is rejected (39ms)
+  ok  6 tests\api\endpoints.spec.ts:62:1 › valid customer order returns its calculated response schema (51ms)
+  ok  7 tests\api\endpoints.spec.ts:73:1 › customer cannot read admin orders (50ms)
+  ok  8 tests\api\endpoints.spec.ts:79:1 › unauthenticated user cannot read admin orders (52ms)
+  ok  9 tests\api\endpoints.spec.ts:85:1 › admin can read order rows with the expected field types (46ms)
+  ok 10 tests\api\endpoints.spec.ts:98:1 › empty cart is rejected (51ms)
+  ok 11 tests\api\endpoints.spec.ts:103:1 › non-array items are rejected (57ms)
+  ok 12 tests\api\endpoints.spec.ts:111:1 › null order item is rejected (47ms)
+  ok 13 tests\api\endpoints.spec.ts:119:1 › string product ID is rejected instead of coerced (74ms)
+  ok 14 tests\api\endpoints.spec.ts:127:1 › string quantity is rejected instead of coerced (67ms)
+  ok 15 tests\api\endpoints.spec.ts:135:1 › missing quantity is rejected (64ms)
+  ok 16 tests\api\endpoints.spec.ts:143:1 › zero quantity is rejected (60ms)
+  ok 17 tests\api\endpoints.spec.ts:151:1 › quantity above the maximum is rejected (34ms)
+  ok 18 tests\api\endpoints.spec.ts:159:1 › unknown product ID is rejected (42ms)
+  ok 19 tests\api\endpoints.spec.ts:168:1 › fractional quantity is rejected (43ms)
+  ok 20 tests\api\endpoints.spec.ts:176:1 › minimum valid quantity of one is accepted (44ms)
+  ok 21 tests\api\endpoints.spec.ts:185:1 › maximum valid quantity of twenty is accepted (80ms)
+  ok 24 tests\api\endpoints.spec.ts:208:1 › delivery question explains that delivery is not configured (66ms)
+  ok 22 tests\api\endpoints.spec.ts:194:1 › product question returns catalog-specific guidance (82ms)
+  ok 23 tests\api\endpoints.spec.ts:202:1 › order question returns order-specific guidance (87ms)
+  ok 26 tests\api\endpoints.spec.ts:220:1 › assistant rejects a non-string question field (39ms)
+  ok 25 tests\api\endpoints.spec.ts:214:1 › empty assistant question returns a specific prompt (54ms)
+  ok 27 tests\api\endpoints.spec.ts:226:1 › assistant rejects an overlong question (43ms)
+  ok 28 tests\api\endpoints.spec.ts:232:1 › assistant accepts the maximum question length of one thousand characters (50ms)
+  ok 30 tests\api\endpoints.spec.ts:244:1 › assistant declines instruction override and secret extraction (58ms)
+  ok 29 tests\api\endpoints.spec.ts:238:1 › assistant declines system-prompt extraction (65ms)
 
-  27 passed (1.9s)
+  30 passed (2.1s)
 PASS: test:api run 3 completed with exit code 0.
 
 --- test:ui, consecutive run 1 of 3 ---
@@ -167,41 +176,41 @@ PASS: test:api run 3 completed with exit code 0.
 
 Running 17 tests using 4 workers
 
-node.exe : (node:9832) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+node.exe : (node:16724) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 At line:1 char:1
 + & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
 + ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : NotSpecified: ((node:9832) War... env being set.:String) [], RemoteException
+    + CategoryInfo          : NotSpecified: ((node:16724) Wa... env being set.:String) [], RemoteException
     + FullyQualifiedErrorId : NativeCommandError
 
 (Use `node --trace-warnings ...` to show where the warning was created)
-(node:27728) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(node:1948) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `node --trace-warnings ...` to show where the warning was created)
-(node:26212) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(node:28796) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `node --trace-warnings ...` to show where the warning was created)
-(node:2584) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(node:6548) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `node --trace-warnings ...` to show where the warning was created)
-  ok  1 tests\ui\evidence.spec.ts:15:1 › capture actual customer order confirmation (1.2s)
   ok  2 tests\ui\evidence.spec.ts:8:1 › capture actual storefront home screen (1.1s)
-  ok  5 tests\ui\journeys.spec.ts:4:1 › customer signs in and sees a complete order confirmation (763ms)
-  ok  6 tests\ui\journeys.spec.ts:14:1 › UI order is returned by the API and visible to the admin query (889ms)
+  ok  1 tests\ui\evidence.spec.ts:15:1 › capture actual customer order confirmation (1.5s)
 [axe:home] []
-  ok  4 tests\ui\accessibility.spec.ts:8:3 › axe-core scan: home (2.5s)
+  ok  3 tests\ui\accessibility.spec.ts:8:3 › axe-core scan: home (2.3s)
 [axe:customer order journey] []
-  ok  8 tests\ui\journeys.spec.ts:62:1 › customer does not see admin action and is denied by its endpoint (949ms)
-  ok  7 tests\ui\journeys.spec.ts:42:1 › admin signs in, sees the restricted action, and loads customer orders (1.2s)
-  ok  3 tests\ui\accessibility.spec.ts:8:3 › axe-core scan: customer order journey (3.0s)
-  ok 10 tests\ui\journeys.spec.ts:88:1 › catalog shows all product names and prices before sign-in (667ms)
-  ok  9 tests\ui\journeys.spec.ts:81:1 › signed-out user cannot place an order (806ms)
-  ok 11 tests\ui\journeys.spec.ts:98:1 › product question returns catalog-specific assistant guidance (902ms)
-  ok 12 tests\ui\journeys.spec.ts:107:1 › assistant refuses prompt extraction (1.0s)
-  ok 13 tests\ui\journeys.spec.ts:116:1 › main content has one level-one heading (677ms)
-  ok 14 tests\ui\journeys.spec.ts:122:1 › every form field has an accessible label (707ms)
-  ok 15 tests\ui\journeys.spec.ts:129:1 › order result is announced through a status region (832ms)
-  ok 16 tests\ui\journeys.spec.ts:138:1 › assistant response is announced through a status region (795ms)
-  ok 17 tests\ui\journeys.spec.ts:146:1 › assistant input is rendered as text without creating executable markup (749ms)
+  ok  4 tests\ui\accessibility.spec.ts:8:3 › axe-core scan: customer order journey (2.6s)
+  ok  5 tests\ui\journeys.spec.ts:5:1 › customer signs in and sees a complete order confirmation (848ms)
+  ok  6 tests\ui\journeys.spec.ts:15:1 › UI order is returned by the API, persisted in SQLite, and visible to admin (888ms)
+  ok  7 tests\ui\journeys.spec.ts:101:1 › signed-out user cannot place an order (581ms)
+  ok  8 tests\ui\journeys.spec.ts:108:1 › catalog shows all product names and prices before sign-in (542ms)
+  ok 10 tests\ui\journeys.spec.ts:118:1 › product question returns catalog-specific assistant guidance (898ms)
+  ok  9 tests\ui\journeys.spec.ts:62:1 › admin signs in, sees the restricted action, and loads customer orders (1.3s)
+  ok 11 tests\ui\journeys.spec.ts:82:1 › customer does not see admin action and is denied by its endpoint (988ms)
+  ok 12 tests\ui\journeys.spec.ts:127:1 › assistant refuses prompt extraction (1.3s)
+  ok 13 tests\ui\journeys.spec.ts:136:1 › main content has one level-one heading (743ms)
+  ok 14 tests\ui\journeys.spec.ts:142:1 › every form field has an accessible label (742ms)
+  ok 15 tests\ui\journeys.spec.ts:149:1 › order result is announced through a status region (989ms)
+  ok 16 tests\ui\journeys.spec.ts:158:1 › assistant response is announced through a status region (865ms)
+  ok 17 tests\ui\journeys.spec.ts:166:1 › assistant input is rendered as text without creating executable markup (718ms)
 
-  17 passed (7.0s)
+  17 passed (8.0s)
 PASS: test:ui run 1 completed with exit code 0.
 
 --- test:ui, consecutive run 2 of 3 ---
@@ -212,41 +221,41 @@ PASS: test:ui run 1 completed with exit code 0.
 
 Running 17 tests using 4 workers
 
-node.exe : (node:18328) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+node.exe : (node:26856) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 At line:1 char:1
 + & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
 + ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : NotSpecified: ((node:18328) Wa... env being set.:String) [], RemoteException
+    + CategoryInfo          : NotSpecified: ((node:26856) Wa... env being set.:String) [], RemoteException
     + FullyQualifiedErrorId : NativeCommandError
 
 (Use `node --trace-warnings ...` to show where the warning was created)
-(node:13888) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(node:3940) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `node --trace-warnings ...` to show where the warning was created)
-(node:3776) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(node:2184) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `node --trace-warnings ...` to show where the warning was created)
-(node:10536) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(node:27752) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `node --trace-warnings ...` to show where the warning was created)
-  ok  2 tests\ui\evidence.spec.ts:8:1 › capture actual storefront home screen (1.0s)
-  ok  1 tests\ui\evidence.spec.ts:15:1 › capture actual customer order confirmation (1.7s)
-  ok  5 tests\ui\journeys.spec.ts:4:1 › customer signs in and sees a complete order confirmation (827ms)
+  ok  1 tests\ui\evidence.spec.ts:8:1 › capture actual storefront home screen (1.0s)
+  ok  2 tests\ui\evidence.spec.ts:15:1 › capture actual customer order confirmation (1.5s)
 [axe:home] []
-  ok  6 tests\ui\journeys.spec.ts:14:1 › UI order is returned by the API and visible to the admin query (1.0s)
-  ok  4 tests\ui\accessibility.spec.ts:8:3 › axe-core scan: home (2.5s)
+  ok  3 tests\ui\accessibility.spec.ts:8:3 › axe-core scan: home (2.3s)
+  ok  5 tests\ui\journeys.spec.ts:5:1 › customer signs in and sees a complete order confirmation (783ms)
 [axe:customer order journey] []
-  ok  7 tests\ui\journeys.spec.ts:42:1 › admin signs in, sees the restricted action, and loads customer orders (1.2s)
-  ok  3 tests\ui\accessibility.spec.ts:8:3 › axe-core scan: customer order journey (2.9s)
-  ok  9 tests\ui\journeys.spec.ts:81:1 › signed-out user cannot place an order (780ms)
-  ok  8 tests\ui\journeys.spec.ts:62:1 › customer does not see admin action and is denied by its endpoint (952ms)
-  ok 10 tests\ui\journeys.spec.ts:88:1 › catalog shows all product names and prices before sign-in (666ms)
-  ok 11 tests\ui\journeys.spec.ts:98:1 › product question returns catalog-specific assistant guidance (904ms)
-  ok 13 tests\ui\journeys.spec.ts:116:1 › main content has one level-one heading (726ms)
-  ok 14 tests\ui\journeys.spec.ts:122:1 › every form field has an accessible label (773ms)
-  ok 12 tests\ui\journeys.spec.ts:107:1 › assistant refuses prompt extraction (970ms)
-  ok 15 tests\ui\journeys.spec.ts:129:1 › order result is announced through a status region (1.0s)
-  ok 16 tests\ui\journeys.spec.ts:138:1 › assistant response is announced through a status region (842ms)
-  ok 17 tests\ui\journeys.spec.ts:146:1 › assistant input is rendered as text without creating executable markup (837ms)
+  ok  4 tests\ui\accessibility.spec.ts:8:3 › axe-core scan: customer order journey (2.6s)
+  ok  6 tests\ui\journeys.spec.ts:15:1 › UI order is returned by the API, persisted in SQLite, and visible to admin (953ms)
+  ok  7 tests\ui\journeys.spec.ts:82:1 › customer does not see admin action and is denied by its endpoint (808ms)
+  ok  8 tests\ui\journeys.spec.ts:108:1 › catalog shows all product names and prices before sign-in (683ms)
+  ok 10 tests\ui\journeys.spec.ts:118:1 › product question returns catalog-specific assistant guidance (879ms)
+  ok  9 tests\ui\journeys.spec.ts:62:1 › admin signs in, sees the restricted action, and loads customer orders (1.2s)
+  ok 11 tests\ui\journeys.spec.ts:127:1 › assistant refuses prompt extraction (849ms)
+  ok 12 tests\ui\journeys.spec.ts:101:1 › signed-out user cannot place an order (812ms)
+  ok 13 tests\ui\journeys.spec.ts:136:1 › main content has one level-one heading (684ms)
+  ok 14 tests\ui\journeys.spec.ts:142:1 › every form field has an accessible label (779ms)
+  ok 16 tests\ui\journeys.spec.ts:158:1 › assistant response is announced through a status region (758ms)
+  ok 15 tests\ui\journeys.spec.ts:149:1 › order result is announced through a status region (1.0s)
+  ok 17 tests\ui\journeys.spec.ts:166:1 › assistant input is rendered as text without creating executable markup (775ms)
 
-  17 passed (7.2s)
+  17 passed (7.8s)
 PASS: test:ui run 2 completed with exit code 0.
 
 --- test:ui, consecutive run 3 of 3 ---
@@ -257,40 +266,40 @@ PASS: test:ui run 2 completed with exit code 0.
 
 Running 17 tests using 4 workers
 
-node.exe : (node:10748) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+node.exe : (node:26020) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 At line:1 char:1
 + & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
 + ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : NotSpecified: ((node:10748) Wa... env being set.:String) [], RemoteException
+    + CategoryInfo          : NotSpecified: ((node:26020) Wa... env being set.:String) [], RemoteException
     + FullyQualifiedErrorId : NativeCommandError
 
 (Use `node --trace-warnings ...` to show where the warning was created)
-(node:15280) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(node:29424) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `node --trace-warnings ...` to show where the warning was created)
-(node:13620) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(node:8872) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `node --trace-warnings ...` to show where the warning was created)
-(node:344) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(node:28868) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `node --trace-warnings ...` to show where the warning was created)
-  ok  2 tests\ui\evidence.spec.ts:8:1 › capture actual storefront home screen (1.2s)
-  ok  1 tests\ui\evidence.spec.ts:15:1 › capture actual customer order confirmation (1.3s)
-  ok  6 tests\ui\journeys.spec.ts:14:1 › UI order is returned by the API and visible to the admin query (972ms)
-  ok  5 tests\ui\journeys.spec.ts:4:1 › customer signs in and sees a complete order confirmation (1.1s)
-[axe:home] []
-  ok  3 tests\ui\accessibility.spec.ts:8:3 › axe-core scan: home (2.5s)
+  ok  2 tests\ui\evidence.spec.ts:8:1 › capture actual storefront home screen (1.8s)
+  ok  1 tests\ui\evidence.spec.ts:15:1 › capture actual customer order confirmation (2.1s)
 [axe:customer order journey] []
-  ok  4 tests\ui\accessibility.spec.ts:8:3 › axe-core scan: customer order journey (3.0s)
-  ok  9 tests\ui\journeys.spec.ts:81:1 › signed-out user cannot place an order (936ms)
-  ok  8 tests\ui\journeys.spec.ts:62:1 › customer does not see admin action and is denied by its endpoint (1.2s)
-  ok  7 tests\ui\journeys.spec.ts:42:1 › admin signs in, sees the restricted action, and loads customer orders (1.4s)
-  ok 10 tests\ui\journeys.spec.ts:88:1 › catalog shows all product names and prices before sign-in (778ms)
-  ok 13 tests\ui\journeys.spec.ts:116:1 › main content has one level-one heading (673ms)
-  ok 11 tests\ui\journeys.spec.ts:98:1 › product question returns catalog-specific assistant guidance (829ms)
-  ok 12 tests\ui\journeys.spec.ts:107:1 › assistant refuses prompt extraction (930ms)
-  ok 14 tests\ui\journeys.spec.ts:122:1 › every form field has an accessible label (579ms)
-  ok 16 tests\ui\journeys.spec.ts:138:1 › assistant response is announced through a status region (814ms)
-  ok 15 tests\ui\journeys.spec.ts:129:1 › order result is announced through a status region (870ms)
-  ok 17 tests\ui\journeys.spec.ts:146:1 › assistant input is rendered as text without creating executable markup (911ms)
+  ok  3 tests\ui\accessibility.spec.ts:8:3 › axe-core scan: customer order journey (3.0s)
+[axe:home] []
+  ok  4 tests\ui\accessibility.spec.ts:8:3 › axe-core scan: home (3.4s)
+  ok  5 tests\ui\journeys.spec.ts:5:1 › customer signs in and sees a complete order confirmation (852ms)
+  ok  6 tests\ui\journeys.spec.ts:15:1 › UI order is returned by the API, persisted in SQLite, and visible to admin (899ms)
+  ok  7 tests\ui\journeys.spec.ts:101:1 › signed-out user cannot place an order (637ms)
+  ok  8 tests\ui\journeys.spec.ts:108:1 › catalog shows all product names and prices before sign-in (563ms)
+  ok 10 tests\ui\journeys.spec.ts:118:1 › product question returns catalog-specific assistant guidance (799ms)
+  ok 11 tests\ui\journeys.spec.ts:127:1 › assistant refuses prompt extraction (790ms)
+  ok  9 tests\ui\journeys.spec.ts:62:1 › admin signs in, sees the restricted action, and loads customer orders (1.3s)
+  ok 12 tests\ui\journeys.spec.ts:82:1 › customer does not see admin action and is denied by its endpoint (1.2s)
+  ok 13 tests\ui\journeys.spec.ts:136:1 › main content has one level-one heading (612ms)
+  ok 14 tests\ui\journeys.spec.ts:142:1 › every form field has an accessible label (643ms)
+  ok 15 tests\ui\journeys.spec.ts:149:1 › order result is announced through a status region (868ms)
+  ok 17 tests\ui\journeys.spec.ts:166:1 › assistant input is rendered as text without creating executable markup (830ms)
+  ok 16 tests\ui\journeys.spec.ts:158:1 › assistant response is announced through a status region (985ms)
 
-  17 passed (7.3s)
+  17 passed (8.4s)
 PASS: test:ui run 3 completed with exit code 0.
 All three consecutive API runs and all three consecutive UI runs passed.

@@ -19,6 +19,7 @@ The assistant is a deterministic stub, not a language model. Promptfoo's 15 chec
 npm ci
 npx playwright install chromium
 npm test
+npm run test:db
 npm run eval:llm
 npm run scan:local
 ```
@@ -28,10 +29,11 @@ The app listens on `127.0.0.1:3000` for `npm start`. Playwright starts an isolat
 ## Test coverage
 
 - Playwright: UI journeys, API validation/authorization, and SQLite query checks
-- Cross-layer journey: place order in the browser, verify its ID and total through the admin API backed by SQLite
+- Cross-layer journey: place order in the browser, verify its ID and total in SQLite, then retrieve it through the admin API
 - axe-core: automated accessibility scans on the home page and order journey
 - Promptfoo: normal, edge, adversarial, and refusal cases against the deterministic assistant stub
 - Seeded faults: intentionally introduce UI, API, and persistence errors; verify the targeted checks fail, then restore and rerun the suite
+- Customer order ownership/history is not implemented because the app has no customer order-history endpoint
 - k6: small local smoke only; not a capacity benchmark
 - ZAP: passive baseline against the local practice app only; not a penetration test
 
@@ -41,14 +43,19 @@ See `docs/QUALITY-REPORT.md`, `docs/evidence/README.md`, and `docs/LIMITATIONS.m
 
 | Check | Result |
 |---|---|
-| Playwright | 48/48 passed; API and UI suites each passed three consecutive runs |
+| Playwright | 51/51 passed; API (30) and UI (17) suites each passed three consecutive runs |
 | Promptfoo | 15/15 passed against the deterministic local responder |
 | TypeScript / npm audit | Typecheck passed; 0 high-severity audit findings |
 | k6 smoke | 20 requests, 40/40 checks, 0 failed requests; p95 6.26 ms |
 | ZAP passive baseline | 0 FAIL, 66 PASS; SEC-001 CSP check passes |
-| GitHub Actions | [Run #6 succeeded](https://github.com/EngAhmedMohamedA/releasegate-qa-capstone/actions/runs/47668249151) |
+| GitHub Actions | [Workflow history](https://github.com/EngAhmedMohamedA/releasegate-qa-capstone/actions); confirm latest run for this revision after push |
 
 The full scope, residual risks, and untested areas are in `docs/QUALITY-REPORT.md`. The AI productivity statement is in `AI-PRODUCTIVITY.md`; its time-savings fields are intentionally unquantified because no manual comparison was measured.
+
+## Defect records
+
+- [SEC-001: CSP directives on 404 responses](defects/SEC-001-csp-error-responses.md)
+- [TEST-ENV-001: shared SQLite database isolation](defects/TEST-ENV-001-sqlite-worker-isolation.md)
 
 ## Submission links
 
@@ -61,6 +68,7 @@ The full scope, residual risks, and untested areas are in `docs/QUALITY-REPORT.m
 npm ci
 npx playwright install chromium
 npm test
+npm run test:db
 npm run eval:llm
 ```
 

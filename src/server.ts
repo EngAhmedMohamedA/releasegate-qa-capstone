@@ -152,7 +152,9 @@ app.post('/api/orders', (request, response) => {
 app.get('/api/admin/orders', (request, response) => {
   const role = roleFromToken(request.header('authorization'));
   if (!role) return response.status(401).json({ error: 'Authentication required' });
-  if (role !== 'admin') {
+    // Deliberate authorization fault for the local seeded-fault exercise only.
+    const seededAuthorizationBypass = process.env.SEED_FAULT === 'auth' && role === 'customer';
+  if (role !== 'admin' && !seededAuthorizationBypass) {
     return response.status(403).json({ error: 'Admin role required' });
   }
   const orders = db.prepare('SELECT id, owner, total, status FROM orders ORDER BY id').all();

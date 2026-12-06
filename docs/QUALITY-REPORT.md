@@ -10,15 +10,15 @@ The system under test is a synthetic local storefront used to exercise QA techni
 
 | Check | Result | Evidence and scope |
 |---|---|---|
-| Playwright full suite | 48/48 passed, latest local run on 2026-12-06 | 27 API, 4 SQL/database, and 17 UI/accessibility/screenshot checks. Includes API-created order checked by direct SQL, role actions, and 404 CSP behavior. |
+| Playwright full suite | 51/51 passed, latest local run on 2026-12-06 | 30 API, 4 SQL/database, and 17 UI/accessibility/screenshot checks. Includes an API-created order checked by direct SQL and a browser-created order traced through the API into SQLite. |
 | TypeScript | `npx tsc --noEmit` passed | Strict local typecheck. Added `@types/better-sqlite3`; CI now runs the same check. |
-| API/UI stability | 3 consecutive API runs passed (27 each); 3 consecutive UI runs passed (17 each) | `docs/evidence/stability-runs.txt`; sequential local reruns, no retry-based pass. |
-| Seeded-fault validation | 3 injected faults each failed its target check; clean restore run passed 48/48 | `docs/evidence/seeded-faults.txt`. The DB fault is caught by SQL comparing order total with persisted line totals. |
+| API/UI stability | 3 consecutive API runs passed (30 each); 3 consecutive UI runs passed (17 each) | `docs/evidence/stability-runs.txt`; sequential local reruns, no retry-based pass. |
+| Seeded-fault validation | 4 injected faults each failed its target check; clean restore run passed 51/51 | `docs/evidence/seeded-faults.txt`. UI, API total, DB stored total, and authorization faults were detected. |
 | Promptfoo | 15/15 passed, 0 failed/errors | `llm-evals/results.json`; checks the fixed local responder only, not an actual LLM. |
 | Accessibility | 2 axe scans, 0 violations in each | Home page and customer order journey; no manual screen-reader or keyboard-only sign-off. |
 | k6 | 20 requests, 40/40 checks, 0 failed requests; p95 6.26 ms | `docs/evidence/k6-summary.json`; 2 VUs for 10 seconds against a local container. This is a smoke check, not a load/capacity benchmark. |
 | ZAP baseline | 0 FAIL, 66 PASS, 2 informational warning categories; CSP rule passes | `docs/evidence/zap-baseline.html` and `.json`; passive baseline against the local app only. Remaining informational categories: Non-Storable Content and Modern Web Application. |
-| GitHub Actions | Playwright job succeeded with the 48-test suite; Promptfoo job succeeded with 15/15 | [Run #6](https://github.com/EngAhmedMohamedA/releasegate-qa-capstone/actions/runs/47668249151), commit `64646ee`. GitHub reports a non-blocking Node 20 deprecation warning for the v4 workflow actions. |
+| GitHub Actions | Latest pushed revision pending | [Workflow history](https://github.com/EngAhmedMohamedA/releasegate-qa-capstone/actions); local validation of this revision passed, hosted CI must confirm after push. |
 | Security defect SEC-001 | Closed and retested | Express's default 404 response replaced the full CSP with `default-src 'none'`. A final 404 handler now retains the full CSP; API assertion and latest ZAP baseline pass. See `defects/SEC-001-csp-error-responses.md`. |
 | Dependency audit | 0 vulnerabilities reported | `npm audit --audit-level=high`, local dependency set as of 2026-12-06. |
 
@@ -43,7 +43,7 @@ Screenshots in `docs/evidence/screenshots/` are genuine Playwright captures of t
 |---|---|---:|---:|---|
 | Critical | P0 | 0 | 0 | No critical defect evidenced by these scoped checks. |
 | High | P1 | 0 | 0 | Does not mean high-risk product gaps are absent; see residual risks and limitations. |
-| Medium | P2 | 0 | 1 | SEC-001, incomplete CSP directives on default 404 responses, fixed and verified by API test and ZAP. |
+| Medium | P2 | 0 | 2 | SEC-001, incomplete CSP directives on default 404 responses, fixed and verified by API test and ZAP; TEST-ENV-001, mismatched SQLite paths across workers, fixed with one run-scoped DB_PATH and checked cross-layer. |
 | Low / informational | P3 | 0 | 0 | ZAP's two remaining categories are informational observations, not open product defects. |
 
 ## Untested areas and release gates

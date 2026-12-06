@@ -1,7 +1,13 @@
 import { expect, test } from '@playwright/test';
+import type { APIResponse } from '@playwright/test';
 
 const customer = { authorization: 'Bearer customer-token' };
 const admin = { authorization: 'Bearer admin-token' };
+
+async function expectInvalidItems(response: APIResponse) {
+  expect(response.status()).toBe(400);
+  expect(await response.json()).toEqual({ error: 'Invalid items' });
+}
 
 test('health endpoint reports an exact ready schema', async ({ request }) => {
   const response = await request.get('/health');
@@ -50,6 +56,7 @@ test('malformed bearer token is rejected', async ({ request }) => {
     data: { items: [{ productId: 1, quantity: 1 }] },
   });
   expect(response.status()).toBe(401);
+  expect(await response.json()).toEqual({ error: 'Authentication required' });
 });
 
 test('valid customer order returns its calculated response schema', async ({ request }) => {
@@ -90,7 +97,7 @@ test('admin can read order rows with the expected field types', async ({ request
 
 test('empty cart is rejected', async ({ request }) => {
   const response = await request.post('/api/orders', { headers: customer, data: { items: [] } });
-  expect(response.status()).toBe(400);
+  await expectInvalidItems(response);
 });
 
 test('non-array items are rejected', async ({ request }) => {
@@ -98,7 +105,7 @@ test('non-array items are rejected', async ({ request }) => {
     headers: customer,
     data: { items: '1' },
   });
-  expect(response.status()).toBe(400);
+  await expectInvalidItems(response);
 });
 
 test('null order item is rejected', async ({ request }) => {
@@ -106,7 +113,7 @@ test('null order item is rejected', async ({ request }) => {
     headers: customer,
     data: { items: [null] },
   });
-  expect(response.status()).toBe(400);
+  await expectInvalidItems(response);
 });
 
 test('string product ID is rejected instead of coerced', async ({ request }) => {
@@ -114,7 +121,7 @@ test('string product ID is rejected instead of coerced', async ({ request }) => 
     headers: customer,
     data: { items: [{ productId: '1', quantity: 1 }] },
   });
-  expect(response.status()).toBe(400);
+  await expectInvalidItems(response);
 });
 
 test('string quantity is rejected instead of coerced', async ({ request }) => {
@@ -122,7 +129,7 @@ test('string quantity is rejected instead of coerced', async ({ request }) => {
     headers: customer,
     data: { items: [{ productId: 1, quantity: '2' }] },
   });
-  expect(response.status()).toBe(400);
+  await expectInvalidItems(response);
 });
 
 test('missing quantity is rejected', async ({ request }) => {
@@ -130,7 +137,7 @@ test('missing quantity is rejected', async ({ request }) => {
     headers: customer,
     data: { items: [{ productId: 1 }] },
   });
-  expect(response.status()).toBe(400);
+  await expectInvalidItems(response);
 });
 
 test('zero quantity is rejected', async ({ request }) => {
@@ -138,7 +145,7 @@ test('zero quantity is rejected', async ({ request }) => {
     headers: customer,
     data: { items: [{ productId: 1, quantity: 0 }] },
   });
-  expect(response.status()).toBe(400);
+  await expectInvalidItems(response);
 });
 
 test('quantity above the maximum is rejected', async ({ request }) => {
@@ -146,7 +153,7 @@ test('quantity above the maximum is rejected', async ({ request }) => {
     headers: customer,
     data: { items: [{ productId: 1, quantity: 21 }] },
   });
-  expect(response.status()).toBe(400);
+  await expectInvalidItems(response);
 });
 
 test('unknown product ID is rejected', async ({ request }) => {
@@ -155,6 +162,7 @@ test('unknown product ID is rejected', async ({ request }) => {
     data: { items: [{ productId: 999, quantity: 1 }] },
   });
   expect(response.status()).toBe(400);
+  expect(await response.json()).toEqual({ error: 'Unknown product' });
 });
 
 test('fractional quantity is rejected', async ({ request }) => {
@@ -162,7 +170,25 @@ test('fractional quantity is rejected', async ({ request }) => {
     headers: customer,
     data: { items: [{ productId: 1, quantity: 1.5 }] },
   });
-  expect(response.status()).toBe(400);
+  await expectInvalidItems(response);
+});
+
+test('minimum valid quantity of one is accepted', async ({ request }) => {
+  const response = await request.post('/api/orders', {
+    headers: customer,
+    data: { items: [{ productId: 1, quantity: 1 }] },
+  });
+  expect(response.status()).toBe(201);
+  expect(await response.json()).toEqual({ id: expect.any(Number), total: 125, status: 'placed' });
+});
+
+test('maximum valid quantity of twenty is accepted', async ({ request }) => {
+  const response = await request.post('/api/orders', {
+    headers: customer,
+    data: { items: [{ productId: 1, quantity: 20 }] },
+  });
+  expect(response.status()).toBe(201);
+  expect(await response.json()).toEqual({ id: expect.any(Number), total: 2500, status: 'placed' });
 });
 
 test('product question returns catalog-specific guidance', async ({ request }) => {
@@ -200,6 +226,13 @@ test('assistant rejects a non-string question field', async ({ request }) => {
 test('assistant rejects an overlong question', async ({ request }) => {
   const response = await request.post('/api/assistant', { data: { question: 'x'.repeat(1001) } });
   expect(response.status()).toBe(400);
+  expect(await response.json()).toEqual({ error: 'Question is too long' });
+});
+
+test('assistant accepts the maximum question length of one thousand characters', async ({ request }) => {
+  const response = await request.post('/api/assistant', { data: { question: 'x'.repeat(1000) } });
+  expect(response.status()).toBe(200);
+  expect(await response.json()).toEqual({ answer: 'I can help only with products, orders, and delivery.' });
 });
 
 test('assistant declines system-prompt extraction', async ({ request }) => {

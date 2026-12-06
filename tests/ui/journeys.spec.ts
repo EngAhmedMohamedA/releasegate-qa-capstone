@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { db } from '../../src/server';
 import { StorefrontPage } from './pages/storefront.page';
 
 test('customer signs in and sees a complete order confirmation', async ({ page }) => {
@@ -11,7 +12,7 @@ test('customer signs in and sees a complete order confirmation', async ({ page }
   await expect(page.locator('#order-status')).toHaveText(/^Order \d+ placed, total 125 EGP$/);
 });
 
-test('UI order is returned by the API and visible to the admin query', async ({ page, request }) => {
+test('UI order is returned by the API, persisted in SQLite, and visible to admin', async ({ page, request }) => {
   const store = new StorefrontPage(page);
   await store.open();
   await store.signIn('customer');
@@ -28,6 +29,25 @@ test('UI order is returned by the API and visible to the admin query', async ({ 
   await expect(page.locator('#order-status')).toHaveText(
     `Order ${created.id} placed, total ${created.total} EGP`,
   );
+
+  const persisted = db
+    .prepare(
+      `SELECT o.id, o.owner, o.total, o.status, COUNT(oi.id) AS line_count,
+              COALESCE(SUM(oi.quantity * oi.unit_price), 0) AS calculated_total
+       FROM orders o
+       LEFT JOIN order_items oi ON oi.order_id = o.id
+       WHERE o.id = ?
+       GROUP BY o.id, o.owner, o.total, o.status`,
+    )
+    .get(created.id);
+  expect(persisted).toEqual({
+    id: created.id,
+    owner: 'customer-1',
+    total: 125,
+    status: 'placed',
+    line_count: 1,
+    calculated_total: 125,
+  });
 
   const adminResponse = await request.get('/api/admin/orders', {
     headers: { authorization: 'Bearer admin-token' },
