@@ -18,7 +18,7 @@ The system under test is a synthetic local storefront used to exercise QA techni
 | Accessibility | 2 axe scans, 0 violations in each | Home page and customer order journey; no manual screen-reader or keyboard-only sign-off. |
 | k6 | 20 requests, 40/40 checks, 0 failed requests; p95 6.26 ms | `docs/evidence/k6-summary.json`; 2 VUs for 10 seconds against a local container. This is a smoke check, not a load/capacity benchmark. |
 | ZAP baseline | 0 FAIL, 66 PASS, 2 informational warning categories; CSP rule passes | `docs/evidence/zap-baseline.html` and `.json`; passive baseline against the local app only. Remaining informational categories: Non-Storable Content and Modern Web Application. |
-| GitHub Actions | Latest pushed revision pending | [Workflow history](https://github.com/EngAhmedMohamedA/releasegate-qa-capstone/actions); local validation of this revision passed, hosted CI must confirm after push. |
+| GitHub Actions | Commit `dfedafd` succeeded; Playwright and Promptfoo jobs passed and the Playwright report artifact is available | [Run #8](https://github.com/EngAhmedMohamedA/releasegate-qa-capstone/actions/runs/47672390865). |
 | Security defect SEC-001 | Closed and retested | Express's default 404 response replaced the full CSP with `default-src 'none'`. A final 404 handler now retains the full CSP; API assertion and latest ZAP baseline pass. See `defects/SEC-001-csp-error-responses.md`. |
 | Dependency audit | 0 vulnerabilities reported | `npm audit --audit-level=high`, local dependency set as of 2026-12-06. |
 
