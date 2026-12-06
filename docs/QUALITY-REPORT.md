@@ -18,7 +18,7 @@ The system under test is a synthetic local storefront used to exercise QA techni
 | Accessibility | 2 axe scans, 0 violations in each | Home page and customer order journey; no manual screen-reader or keyboard-only sign-off. |
 | k6 | 20 requests, 40/40 checks, 0 failed requests; p95 6.26 ms | `docs/evidence/k6-summary.json`; 2 VUs for 10 seconds against a local container. This is a smoke check, not a load/capacity benchmark. |
 | ZAP baseline | 0 FAIL, 66 PASS, 2 informational warning categories; CSP rule passes | `docs/evidence/zap-baseline.html` and `.json`; passive baseline against the local app only. Remaining informational categories: Non-Storable Content and Modern Web Application. |
-| GitHub Actions | Playwright job succeeded with the 48-test suite; Promptfoo job succeeded with 15/15 | [Run #5](https://github.com/EngAhmedMohamedA/releasegate-qa-capstone/actions/runs/47667992832), commit `91adea9`. GitHub reports a non-blocking Node 20 deprecation warning for the v4 workflow actions. |
+| GitHub Actions | Playwright job succeeded with the 48-test suite; Promptfoo job succeeded with 15/15 | [Run #6](https://github.com/EngAhmedMohamedA/releasegate-qa-capstone/actions/runs/47668249151), commit `64646ee`. GitHub reports a non-blocking Node 20 deprecation warning for the v4 workflow actions. |
 | Security defect SEC-001 | Closed and retested | Express's default 404 response replaced the full CSP with `default-src 'none'`. A final 404 handler now retains the full CSP; API assertion and latest ZAP baseline pass. See `defects/SEC-001-csp-error-responses.md`. |
 | Dependency audit | 0 vulnerabilities reported | `npm audit --audit-level=high`, local dependency set as of 2026-12-06. |
 
@@ -52,7 +52,6 @@ Screenshots in `docs/evidence/screenshots/` are genuine Playwright captures of t
 - Student-recorded defense video and demonstration of the final artifacts.
 - Real authentication, session security, customer-specific order history, payment and inventory workflows.
 - Live model/provider evaluation if the assignment expects a model-backed assistant.
-- Manual keyboard/screen-reader review, Firefox/WebKit, production-like load, authenticated DAST, and recovery/migration behavior.
-- Firefox/WebKit and manual accessibility remain untested; the CI pass covers Chromium in GitHub's clean checkout only.
+- Manual keyboard/screen-reader review, Firefox/WebKit, production-like load, authenticated DAST, and recovery/migration behavior. CI covers Chromium in GitHub's clean checkout only.
 
-The student should obtain the target decision and video separately. No local pass should be described as approval or production certification.
+Obtain the target decision and record the defense video separately. No local pass should be described as approval or production certification.

@@ -18,5 +18,7 @@
 
 ## D-04: Make a product release recommendation separately from course sign-off
 - Context: a course submission can be incomplete even if a narrow local test suite passes; a storefront release also needs production product and security criteria.
+- Options: recommend production GO based on the passing local checks; recommend NO-GO for production while allowing only a supervised synthetic demo; block all use until every production gap is resolved.
+- Trade-off: a supervised demo allows the verified test workflows to be reviewed without treating synthetic login, sample data, or a deterministic responder as production-ready.
 - Evidence: see the current measured checks, open risks, and untested areas in `docs/QUALITY-REPORT.md` and `docs/LIMITATIONS.md`.
 - Decision: recommend NO-GO for production. A controlled classroom demonstration may proceed only after the instructor accepts the target; this does not establish production readiness.

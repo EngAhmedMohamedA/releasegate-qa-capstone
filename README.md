@@ -37,6 +37,19 @@ The app listens on `127.0.0.1:3000` for `npm start`. Playwright starts an isolat
 
 See `docs/QUALITY-REPORT.md`, `docs/evidence/README.md`, and `docs/LIMITATIONS.md` for measured results and remaining gaps. The Playwright screenshots are genuine captures of the local app in `docs/evidence/screenshots/`.
 
+## Latest results
+
+| Check | Result |
+|---|---|
+| Playwright | 48/48 passed; API and UI suites each passed three consecutive runs |
+| Promptfoo | 15/15 passed against the deterministic local responder |
+| TypeScript / npm audit | Typecheck passed; 0 high-severity audit findings |
+| k6 smoke | 20 requests, 40/40 checks, 0 failed requests; p95 6.26 ms |
+| ZAP passive baseline | 0 FAIL, 66 PASS; SEC-001 CSP check passes |
+| GitHub Actions | [Run #6 succeeded](https://github.com/EngAhmedMohamedA/releasegate-qa-capstone/actions/runs/47668249151) |
+
+The full scope, residual risks, and untested areas are in `docs/QUALITY-REPORT.md`. The AI productivity statement is in `AI-PRODUCTIVITY.md`; its time-savings fields are intentionally unquantified because no manual comparison was measured.
+
 ## Submission links
 
 - Public repository: https://github.com/EngAhmedMohamedA/releasegate-qa-capstone
