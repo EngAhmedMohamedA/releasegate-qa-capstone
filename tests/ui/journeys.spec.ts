@@ -63,11 +63,20 @@ test('admin signs in, sees the restricted action, and loads customer orders', as
   const store = new StorefrontPage(page);
   await store.open();
   await store.signIn('customer');
+  const orderResponse = page.waitForResponse(
+    (response) =>
+      response.url().endsWith('/api/orders') &&
+      response.request().method() === 'POST' &&
+      response.status() === 201,
+  );
   await store.placeSampleOrder();
-  const status = await page.locator('#order-status').innerText();
-  const orderId = Number(status.match(/^Order (\d+) placed/)?.[1]);
+  const created = await (await orderResponse).json();
+  const orderId = created.id as number;
   expect(Number.isInteger(orderId)).toBe(true);
-  await expect(page.locator('#order-status')).toHaveText(`Order ${orderId} placed, total 125 EGP`);
+  expect(created).toEqual({ id: orderId, total: 125, status: 'placed' });
+  await expect(page.locator('#order-status')).toHaveText(
+    `Order ${orderId} placed, total ${created.total} EGP`,
+  );
 
   await page.getByLabel('Role').selectOption('admin');
   await page.getByRole('button', { name: 'Sign in' }).click();
