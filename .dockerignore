@@ -2,6 +2,12 @@ node_modules
 playwright-report
 test-results
 .git
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+.env
+.env.*
+!.env.example
 docs/evidence/*.json
 docs/evidence/*.html
 docs/evidence/*.png

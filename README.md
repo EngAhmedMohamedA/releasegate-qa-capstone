@@ -1,10 +1,12 @@
 # ReleaseGate QA Capstone
 
+[![QA checks](https://github.com/EngAhmedMohamedA/releasegate-qa-capstone/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/EngAhmedMohamedA/releasegate-qa-capstone/actions/workflows/tests.yml)
+
 A synthetic, local practice storefront for demonstrating release readiness testing. It contains customer and admin personas, a product catalog, order placement, SQLite persistence, and a deterministic assistant endpoint. Use synthetic data only.
 
 ## Current status
 
-The implementation and local evidence are prepared for review. This app was created because the supplied ZIP contains datasets but no starter application. The assignment brief says to confirm the target app with the instructor; obtain written approval for this synthetic app before treating it as the final course submission.
+This is a synthetic practice app because the supplied ZIP contains datasets but no starter application. The assignment brief says to confirm the target app with the instructor. Obtain written approval for this app or use the instructor-provided target before treating these results as final course evidence.
 
 The assistant is a deterministic stub, not a language model. Promptfoo's 15 checks evaluate only this stub and do not satisfy a real model evaluation if the course expects a model-backed feature. The app uses fixed synthetic tokens and is not production authentication.
 
@@ -33,12 +35,12 @@ The app listens on `127.0.0.1:3000` for `npm start`. Playwright starts an isolat
 - k6: small local smoke only; not a capacity benchmark
 - ZAP: passive baseline against the local practice app only; not a penetration test
 
-See `docs/QUALITY-REPORT.md`, `docs/evidence/README.md`, and `docs/limitations.md` for measured results and remaining gaps. Genuine Playwright screenshots are in `docs/evidence/screenshots/`.
+See `docs/QUALITY-REPORT.md`, `docs/evidence/README.md`, and `docs/LIMITATIONS.md` for measured results and remaining gaps. The Playwright screenshots are genuine captures of the local app in `docs/evidence/screenshots/`.
 
 ## Submission links
 
 - Public repository: https://github.com/EngAhmedMohamedA/releasegate-qa-capstone
-- Defense video (8–10 minutes): pending the student's recording; add the private AMIT Vimeo link here after recording.
+- Defense video (8–10 minutes): not recorded yet; add the private AMIT Vimeo link after recording.
 
 ## Clean checkout
 

@@ -25,7 +25,7 @@ This is a synthetic local practice application, not an AMIT-provided target. Fix
 
 ## Test levels and types
 
-API integration and UI end-to-end checks are planned in Playwright; SQL checks validate persisted state and aggregate/join behavior; deterministic prompt dataset checks cover normal, boundary, adversarial and refusal cases. Accessibility checks use axe-core on the home and order journey. Non-functional checks are limited smoke baselines with k6 and ZAP against this local app only.
+API integration and UI end-to-end checks run in Playwright; SQL checks validate persisted state and aggregate/join behavior; Promptfoo cases cover the deterministic assistant's normal, boundary, adversarial and refusal behavior. Accessibility checks use axe-core on the home and order journey. Non-functional checks are limited smoke baselines with k6 and ZAP against this local app only.
 
 ## Entry criteria
 
@@ -43,4 +43,4 @@ All required suites run from a clean clone without retries; no unresolved P1 rel
 4. Main customer/admin UI journeys and accessibility.
 5. CI reproducibility, seeded faults, modest load and local ZAP baseline.
 
-Release decision remains **not assessed** until the checks and evidence above are produced.
+The current local product recommendation is **NO-GO for production**. See `docs/QUALITY-REPORT.md` for measured evidence, unresolved risks, and the separate course target-approval requirement.

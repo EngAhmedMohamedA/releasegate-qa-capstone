@@ -1,11 +1,11 @@
 # Seeded fault exercise
 
-Run `./scripts/seeded-fault-validation.ps1` in PowerShell. Each fault is selected by `SEED_FAULT` and is restricted to this synthetic application:
+Run `npm run test:stability` for repeated suites and `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/seeded-fault-validation.ps1` for the controlled fault exercise. The fault flag is used only by the synthetic local application.
 
-| Layer | Seed | Expected failing check | Restoration |
+| Layer | Seeded failure | Targeted check | Observed outcome |
 |---|---|---|---|
-| UI | Render a wrong catalog price | `catalog renders products and prices` | Remove `SEED_FAULT`; render actual DB price. |
-| API | Return a total one unit higher than the computed total | `valid customer order returns calculated total` | Remove `SEED_FAULT`; report computed total. |
-| Database | Persist a total one unit higher than the computed total | `an order is visible through the admin query after API creation` | Remove `SEED_FAULT`; persist correct total. |
+| UI | Render 999 EGP instead of catalog prices | `catalog shows all product names and prices before sign-in` | Expected mismatch; test failed while fault enabled |
+| API | Return total one unit above calculated total | `valid customer order returns its calculated response schema` | Expected total mismatch; test failed while fault enabled |
+| Database | Persist total one unit above order-item sum | `API-created order total matches its persisted order-item lines` | Direct SQL mismatch assertion failed as expected |
 
-The script requires each selected test to fail while its fault is active, then runs the full clean suite after clearing the flag. Observed outcomes are written to `docs/evidence/seeded-faults.txt`; inspect that log before relying on it.
+After clearing `SEED_FAULT`, the full 48-test suite passed. The real run output is preserved in `docs/evidence/seeded-faults.txt`.

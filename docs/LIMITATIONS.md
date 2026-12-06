@@ -1,14 +1,15 @@
-# Limitations
+# Product limitations and untested areas
 
-| Area | Not covered | Why | Risk | Next step |
-|---|---|---|---|---|
-| Product target | Course starter/practice app integration | No app was included in the supplied ZIP | High: behaviors may not match rubric target | Confirm approved target with instructor or provide starter app |
-| Authentication | Real sessions, password handling, token expiry | Fixed synthetic tokens are local test fixtures | High: no production security claim is possible | Replace only in an explicitly authorized practice target |
-| Authorization | Customer-specific order history | No customer order endpoint exists yet | High: ownership scenarios not demonstrated | Define and add ownership rule and negative tests |
-| AI | External LLM behavior | Local assistant is deterministic and no provider credentials supplied | High: no claims about model behavior | Choose approved provider/model and secret handling before evaluation |
-| Database | Reset/migration/transaction strategy | Minimal in-memory schema | Medium: persistence and recovery unproven | Add disposable file-backed DB, reset command, and transaction tests |
-| Accessibility | Full assistive technology review | Automated axe smoke only is planned | Medium: automated scans miss usability issues | Keyboard and screen-reader walkthrough |
-| Load | Production throughput/soak | A small local smoke check only is planned | Medium: no capacity conclusion | Run limited k6 smoke and record exact environment/results |
-| Security | Full ZAP scan or production assurance | Local practice target only; baseline not yet run | High: no security certification implied | Run passive baseline only on local app and review alerts |
-| Evidence | Screenshots, CI artifacts, run history, video | Not captured/recorded yet | High: rubric evidence incomplete | Capture genuine local run artifacts and record defense video |
-| Delivery | Public GitHub repo | No account/email destination configured | High: submission link unavailable | User must provide/confirm GitHub account identity and publish target |
+| Area | Current state / untested area | Product risk | Next action |
+|---|---|---|---|
+| Target application | Local synthetic storefront; no course starter app was present in the supplied materials. Instructor approval for this target is still outstanding. | High: acceptance behavior may differ from the intended course target. | Obtain written instructor approval or replace this with the instructor-provided app and rerun all checks. |
+| Authentication | Fixed synthetic bearer tokens; no password, session lifecycle, token expiry, or revocation. | High: unsuitable for real accounts or production. | Implement and test the approved identity/session design before production use. |
+| Authorization | Admin can view all orders; no customer order-history endpoint or ownership-based read scenario. | High: customer privacy behavior is not demonstrated. | Specify and test customer ownership and admin separation. |
+| Assistant | Rule-based deterministic responses; no external model, retrieval, or model provider configured. | High for any requirement that expects a live AI feature; Promptfoo results cover only fixed local behavior. | Confirm course expectation, configure an approved model securely, and rerun behavioral/security evaluations. |
+| Database | Playwright run uses one disposable file-backed SQLite database shared by app and test workers. Standalone app defaults to in-memory SQLite unless `DB_PATH` is supplied. No migrations, backup, or recovery process. | Medium/high: restart loses standalone data; operational recovery is untested. | Define migration/reset/backup expectations and add recovery tests if this is more than a demo. |
+| Order rules | No tax, discounts, inventory reservation, duplicate-item policy, currency minor-unit conversion, or concurrent price-change rules. | High for commercial checkout; sample arithmetic is limited to fixed products/prices. | Agree on business rules and test boundary/concurrency cases. |
+| Accessibility | axe-core scans on home and order journey; keyboard-only and screen-reader walkthrough not performed. | Medium: automated scan cannot establish complete usability. | Perform and record manual keyboard and assistive-technology review. |
+| Load | k6 check is a short 2-VU local smoke, not throughput, soak, or scaling test. | Medium: no production-capacity conclusion. | Define expected load and run a controlled test in a representative environment. |
+| Security | Passive ZAP baseline on the local app only; no authenticated DAST, penetration test, or infrastructure review. | High if used as a production security claim. | Review passive findings and commission scoped security review before deployment. |
+| Browser coverage | Chromium only. | Medium: browser-specific issues in Firefox/WebKit are unknown. | Add required browser projects if the product support matrix calls for them. |
+| Course evidence | No written instructor approval or student-recorded defense video is in the repository. | Course sign-off cannot be established from the automated results alone. | Obtain approval and record the required defense; link it only after recording. |
